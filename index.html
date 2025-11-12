@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loyalty Rewards - Program Loyalitas Gamifikasi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #6a11cb;
+            --secondary-color: #2575fc;
+            --accent-color: #ff6b6b;
+            --success-color: #4caf50;
+            --warning-color: #ff9800;
+            --danger-color: #f44336;
+            --dark-color: #212529;
+            --light-color: #f8f9fa;
+            --explorer-color: #4caf50;
+            --achiever-color: #2196f3;
+            --champion-color: #ff9800;
+            --legend-color: #9c27b0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            min-height: 100vh;
+            padding: 20px 0;
+            color: var(--dark-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+        }
+
+        .header h1 {
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .user-profile {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .user-profile::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
+        }
+
+        .user-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .user-info {
+            flex-grow: 1;
+        }
+
+        .user-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .user-level {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .level-explorer {
+            background-color: var(--explorer-color);
+        }
+
+        .level-achiever {
+            background-color: var(--achiever-color);
+        }
+
+        .level-champion {
+            background-color: var(--champion-color);
+        }
+
+        .level-legend {
+            background-color: var(--legend-color);
+        }
+
+        .user-points {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+        }
+
+        .points-value {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.3rem;
+        }
+
+        .level-progress {
+            width: 100%;
+            height: 10px;
+            background-color: #e9ecef;
+            border-radius: 10px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            border-radius: 10px;
+            transition: width 1s ease-in-out;
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header {
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .badge-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .badge-item {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background-color: #f8f9fa;
+            border: 2px solid #e9ecef;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .badge-item.unlocked {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.3);
+        }
+
+        .badge-item:hover {
+            transform: scale(1.1);
+        }
+
+        .badge-icon {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .badge-name {
+            font-size: 0.7rem;
+            text-align: center;
+        }
+
+        .mission-list {
+            margin-top: 15px;
+        }
+
+        .mission-item {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            background-color: #f8f9fa;
+            border-left: 4px solid var(--primary-color);
+            transition: all 0.3s ease;
+        }
+
+        .mission-item:hover {
+            background-color: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .mission-item.completed {
+            background-color: #e8f5e9;
+            border-left-color: var(--success-color);
+        }
+
+        .mission-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .mission-reward {
+            color: var(--warning-color);
+            font-weight: 600;
+        }
+
+        .mission-progress {
+            width: 100%;
+            height: 8px;
+            background-color: #e9ecef;
+            border-radius: 10px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .mission-progress-bar {
+            height: 100%;
+            background-color: var(--success-color);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+
+        .benefit-list {
+            margin-top: 15px;
+        }
+
+        .benefit-item {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            background-color: #f8f9fa;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .benefit-item:hover {
+            background-color: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .benefit-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .benefit-details {
+            flex-grow: 1;
+        }
+
+        .benefit-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .benefit-description {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        .btn-action {
+            padding: 10px 20px;
+            border-radius: 25px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(106, 17, 203, 0.3);
+        }
+
+        .btn-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(106, 17, 203, 0.4);
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transform: translateX(120%);
+            transition: transform 0.5s ease;
+            z-index: 1000;
+            max-width: 350px;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--success-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .notification-content {
+            flex-grow: 1;
+        }
+
+        .notification-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .notification-message {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        .level-info {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .level-info-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .level-info-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .level-info-list li {
+            padding: 5px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .level-info-list li i {
+            color: var(--success-color);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #6c757d;
+            cursor: pointer;
+        }
+
+        .modal-body {
+            margin-bottom: 20px;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .btn-primary {
+            padding: 10px 20px;
+            border-radius: 25px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(106, 17, 203, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .user-profile {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1><i class="bi bi-trophy-fill"></i> Loyalty Rewards</h1>
+            <p>Program Loyalitas dengan Sistem Gamifikasi</p>
+        </header>
+
+        <div class="user-profile">
+            <div class="user-avatar">JD</div>
+            <div class="user-info">
+                <div class="user-name">John Doe</div>
+                <div class="user-level level-explorer" id="userLevel">Explorer</div>
+                <div class="user-points">
+                    <i class="bi bi-star-fill"></i>
+                    <span>Poin:</span>
+                    <span class="points-value" id="userPoints">250</span>
+                </div>
+                <div class="level-progress">
+                    <div class="progress-bar" id="levelProgress" style="width: 25%"></div>
+                </div>
+                <small class="text-muted">250 / 1000 poin untuk naik level</small>
+            </div>
+        </div>
+
+        <div class="dashboard">
+            <div class="card">
+                <div class="card-header">
+                    <i class="bi bi-award-fill"></i> Badge & Level
+                </div>
+                <div class="card-body">
+                    <div class="badge-container">
+                        <div class="badge-item unlocked" title="Explorer Badge">
+                            <i class="bi bi-compass-fill badge-icon"></i>
+                            <span class="badge-name">Explorer</span>
+                        </div>
+                        <div class="badge-item" title="Achiever Badge">
+                            <i class="bi bi-trophy-fill badge-icon"></i>
+                            <span class="badge-name">Achiever</span>
+                        </div>
+                        <div class="badge-item" title="Champion Badge">
+                            <i class="bi bi-star-fill badge-icon"></i>
+                            <span class="badge-name">Champion</span>
+                        </div>
+                        <div class="badge-item" title="Legend Badge">
+                            <i class="bi bi-gem badge-icon"></i>
+                            <span class="badge-name">Legend</span>
+                        </div>
+                    </div>
+                    <div class="level-info">
+                        <div class="level-info-title">Benefit Level Explorer:</div>
+                        <ul class="level-info-list">
+                            <li><i class="bi bi-check-circle-fill"></i> Diskon 5% untuk pembelian pertama</li>
+                            <li><i class="bi bi-check-circle-fill"></i> Akses ke produk eksklusif</li>
+                            <li><i class="bi bi-check-circle-fill"></i> 1x voucher gratis ongkir</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <i class="bi bi-flag-fill"></i> Misi & Tantangan
+                </div>
+                <div class="card-body">
+                    <div class="mission-list">
+                        <div class="mission-item" id="mission1">
+                            <div class="mission-title">
+                                <span>Belanja 3x dalam seminggu</span>
+                                <span class="mission-reward">+50 poin</span>
+                            </div>
+                            <div class="mission-progress">
+                                <div class="mission-progress-bar" id="mission1Progress" style="width: 33%"></div>
+                            </div>
+                            <small class="text-muted">1 / 3 selesai</small>
+                        </div>
+                        <div class="mission-item" id="mission2">
+                            <div class="mission-title">
+                                <span>Ajak teman untuk daftar</span>
+                                <span class="mission-reward">+100 poin</span>
+                            </div>
+                            <div class="mission-progress">
+                                <div class="mission-progress-bar" id="mission2Progress" style="width: 0%"></div>
+                            </div>
+                            <small class="text-muted">0 / 1 selesai</small>
+                        </div>
+                        <div class="mission-item" id="mission3">
+                            <div class="mission-title">
+                                <span>Belanja produk dari kategori Elektronik</span>
+                                <span class="mission-reward">+75 poin</span>
+                            </div>
+                            <div class="mission-progress">
+                                <div class="mission-progress-bar" id="mission3Progress" style="width: 0%"></div>
+                            </div>
+                            <small class="text-muted">0 / 1 selesai</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <i class="bi bi-gift-fill"></i> Reward & Benefit
+                </div>
+                <div class="card-body">
+                    <div class="benefit-list">
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <i class="bi bi-percent"></i>
+                            </div>
+                            <div class="benefit-details">
+                                <div class="benefit-title">Diskon 5%</div>
+                                <div class="benefit-description">Berlaku untuk pembelian pertama</div>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <i class="bi bi-truck"></i>
+                            </div>
+                            <div class="benefit-details">
+                                <div class="benefit-title">Gratis Ongkir</div>
+                                <div class="benefit-description">1x voucher gratis ongkir</div>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <div class="benefit-icon">
+                                <i class="bi bi-box-seam"></i>
+                            </div>
+                            <div class="benefit-details">
+                                <div class="benefit-title">Produk Eksklusif</div>
+                                <div class="benefit-description">Akses ke produk eksklusif</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn-action w-100 mt-3" id="redeemBtn">Tukar Poin</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">
+        <div class="notification-icon">
+            <i class="bi bi-check-lg"></i>
+        </div>
+        <div class="notification-content">
+            <div class="notification-title" id="notificationTitle">Misi Selesai!</div>
+            <div class="notification-message" id="notificationMessage">Anda mendapatkan 50 poin</div>
+        </div>
+    </div>
+
+    <div class="modal" id="redeemModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Tukar Poin</h2>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Poin Anda saat ini: <strong id="modalPoints">250</strong></p>
+                <div class="mb-3">
+                    <label for="redeemOption" class="form-label">Pilih Hadiah:</label>
+                    <select class="form-select" id="redeemOption">
+                        <option value="50">Voucher Diskon 10% (50 poin)</option>
+                        <option value="100">Voucher Diskon 20% (100 poin)</option>
+                        <option value="150">Gratis Ongkir (150 poin)</option>
+                        <option value="200">Produk Eksklusif (200 poin)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" id="confirmRedeem">Tukar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data pengguna
+        let userData = {
+            name: "John Doe",
+            level: "Explorer",
+            points: 250,
+            levelThresholds: {
+                "Explorer": 0,
+                "Achiever": 1000,
+                "Champion": 2500,
+                "Legend": 5000
+            },
+            badges: ["Explorer"],
+            missions: {
+                mission1: { current: 1, target: 3, points: 50, completed: false },
+                mission2: { current: 0, target: 1, points: 100, completed: false },
+                mission3: { current: 0, target: 1, points: 75, completed: false }
+            }
+        };
+
+        // Inisialisasi
+        document.addEventListener('DOMContentLoaded', function() {
+            updateUserInterface();
+            setupEventListeners();
+        });
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Simulasi penyelesaian misi
+            document.getElementById('mission1').addEventListener('click', function() {
+                completeMission('mission1');
+            });
+
+            document.getElementById('mission2').addEventListener('click', function() {
+                completeMission('mission2');
+            });
+
+            document.getElementById('mission3').addEventListener('click', function() {
+                completeMission('mission3');
+            });
+
+            // Tombol tukar poin
+            document.getElementById('redeemBtn').addEventListener('click', function() {
+                openRedeemModal();
+            });
+
+            // Modal
+            document.getElementById('closeModal').addEventListener('click', function() {
+                closeRedeemModal();
+            });
+
+            document.getElementById('confirmRedeem').addEventListener('click', function() {
+                redeemPoints();
+            });
+        }
+
+        // Update interface pengguna
+        function updateUserInterface() {
+            // Update level
+            document.getElementById('userLevel').textContent = userData.level;
+            document.getElementById('userLevel').className = `user-level level-${userData.level.toLowerCase()}`;
+
+            // Update poin
+            document.getElementById('userPoints').textContent = userData.points;
+
+            // Update progress bar level
+            const currentLevelThreshold = userData.levelThresholds[userData.level];
+            let nextLevelThreshold = 1000; // Default untuk Explorer
+            let nextLevel = "Achiever";
+
+            if (userData.level === "Achiever") {
+                nextLevelThreshold = 2500;
+                nextLevel = "Champion";
+            } else if (userData.level === "Champion") {
+                nextLevelThreshold = 5000;
+                nextLevel = "Legend";
+            } else if (userData.level === "Legend") {
+                nextLevelThreshold = 5000; // Max level
+                nextLevel = "Legend";
+            }
+
+            const progress = userData.level === "Legend" ? 100 : 
+                ((userData.points - currentLevelThreshold) / (nextLevelThreshold - currentLevelThreshold)) * 100;
+            
+            document.getElementById('levelProgress').style.width = `${progress}%`;
+            
+            const pointsNeeded = userData.level === "Legend" ? "Max Level" : 
+                `${nextLevelThreshold - userData.points} / ${nextLevelThreshold - currentLevelThreshold} poin untuk naik level`;
+            
+            document.querySelector('.user-info small').textContent = pointsNeeded;
+
+            // Update badges
+            updateBadges();
+
+            // Update benefit
+            updateBenefits();
+        }
+
+        // Update badges
+        function updateBadges() {
+            const badgeItems = document.querySelectorAll('.badge-item');
+            badgeItems.forEach((badge, index) => {
+                const badgeName = badge.querySelector('.badge-name').textContent;
+                if (userData.badges.includes(badgeName)) {
+                    badge.classList.add('unlocked');
+                } else {
+                    badge.classList.remove('unlocked');
+                }
+            });
+        }
+
+        // Update benefits berdasarkan level
+        function updateBenefits() {
+            const levelInfo = document.querySelector('.level-info');
+            const levelInfoTitle = document.querySelector('.level-info-title');
+            const levelInfoList = document.querySelector('.level-info-list');
+            
+            levelInfoTitle.textContent = `Benefit Level ${userData.level}:`;
+            
+            // Clear existing list
+            levelInfoList.innerHTML = '';
+            
+            // Add benefits based on level
+            let benefits = [];
+            
+            if (userData.level === "Explorer") {
+                benefits = [
+                    "Diskon 5% untuk pembelian pertama",
+                    "Akses ke produk eksklusif",
+                    "1x voucher gratis ongkir"
+                ];
+            } else if (userData.level === "Achiever") {
+                benefits = [
+                    "Diskon 10% untuk semua pembelian",
+                    "Akses ke produk eksklusif",
+                    "2x voucher gratis ongkir",
+                    "Bonus ulang tahun"
+                ];
+            } else if (userData.level === "Champion") {
+                benefits = [
+                    "Diskon 15% untuk semua pembelian",
+                    "Akses ke produk eksklusif",
+                    "3x voucher gratis ongkir",
+                    "Bonus ulang tahun",
+                    "Prioritas customer service"
+                ];
+            } else if (userData.level === "Legend") {
+                benefits = [
+                    "Diskon 20% untuk semua pembelian",
+                    "Akses ke produk eksklusif",
+                    "Gratis ongkir selamanya",
+                    "Bonus ulang tahun",
+                    "Prioritas customer service",
+                    "Undangan ke acara eksklusif"
+                ];
+            }
+            
+            benefits.forEach(benefit => {
+                const li = document.createElement('li');
+                li.innerHTML = `<i class="bi bi-check-circle-fill"></i> ${benefit}`;
+                levelInfoList.appendChild(li);
+            });
+        }
+
+        // Selesaikan misi
+        function completeMission(missionId) {
+            const mission = userData.missions[missionId];
+            
+            if (mission.completed) {
+                showNotification("Misi Selesai", "Anda sudah menyelesaikan misi ini");
+                return;
+            }
+            
+            // Increment progress
+            mission.current = Math.min(mission.current + 1, mission.target);
+            
+            // Update UI
+            const progress = (mission.current / mission.target) * 100;
+            document.getElementById(`${missionId}Progress`).style.width = `${progress}%`;
+            document.querySelector(`#${missionId} .text-muted`).textContent = 
+                `${mission.current} / ${mission.target} selesai`;
+            
+            // Check if mission is completed
+            if (mission.current >= mission.target) {
+                mission.completed = true;
+                document.getElementById(missionId).classList.add('completed');
+                
+                // Add points
+                userData.points += mission.points;
+                
+                // Show notification
+                showNotification("Misi Selesai!", `Anda mendapatkan ${mission.points} poin`);
+                
+                // Check for level up
+                checkLevelUp();
+                
+                // Update UI
+                updateUserInterface();
+            }
+        }
+
+        // Cek apakah pengguna naik level
+        function checkLevelUp() {
+            const currentLevel = userData.level;
+            let nextLevel = null;
+            
+            if (currentLevel === "Explorer" && userData.points >= 1000) {
+                nextLevel = "Achiever";
+            } else if (currentLevel === "Achiever" && userData.points >= 2500) {
+                nextLevel = "Champion";
+            } else if (currentLevel === "Champion" && userData.points >= 5000) {
+                nextLevel = "Legend";
+            }
+            
+            if (nextLevel) {
+                userData.level = nextLevel;
+                userData.badges.push(nextLevel);
+                showNotification("Level Up!", `Selamat! Anda sekarang level ${nextLevel}`);
+            }
+        }
+
+        // Tampilkan notifikasi
+        function showNotification(title, message) {
+            const notification = document.getElementById('notification');
+            document.getElementById('notificationTitle').textContent = title;
+            document.getElementById('notificationMessage').textContent = message;
+            
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Buka modal tukar poin
+        function openRedeemModal() {
+            document.getElementById('modalPoints').textContent = userData.points;
+            document.getElementById('redeemModal').classList.add('show');
+        }
+
+        // Tutup modal tukar poin
+        function closeRedeemModal() {
+            document.getElementById('redeemModal').classList.remove('show');
+        }
+
+        // Tukar poin
+        function redeemPoints() {
+            const redeemOption = document.getElementById('redeemOption');
+            const pointsNeeded = parseInt(redeemOption.value);
+            const rewardName = redeemOption.options[redeemOption.selectedIndex].text;
+            
+            if (userData.points >= pointsNeeded) {
+                userData.points -= pointsNeeded;
+                updateUserInterface();
+                closeRedeemModal();
+                showNotification("Penukaran Berhasil!", `Anda berhasil menukar poin dengan ${rewardName}`);
+            } else {
+                showNotification("Poin Tidak Cukup", `Anda membutuhkan ${pointsNeeded} poin untuk menukar hadiah ini`);
+            }
+        }
+    </script>
+</body>
+</html>
